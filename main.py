@@ -10,14 +10,15 @@ families who endured you.
 import os
 
 PITCH = """Name: Rent-a-Ghost
-Hook: You are a freelance ghost paid per scream, hired to haunt a new family every night before sunrise.
+Hook: You are a freelance ghost paid per scream, hired to haunt a new family every night and clock out before sunrise.
 Core loop: In the first 30 seconds you drift through walls, flicker the kitchen light, and slam a door behind Dad as he investigates, spiking the family's fear meter.
 Why replay: Every night deals a procedurally built house and a family with different fears, routines, and a dog that can see you; earnings unlock new hauntings, and families who endure you hire exorcists, so no two scares play alike."""
 
 
 def main():
     text = PITCH.strip()
-    lines = text.splitlines()
+    lines = [line.strip() for line in text.splitlines() if line.strip()]
+    text = "\n".join(lines)
     assert len(lines) == 4, "pitch must be exactly four lines"
     assert 1 <= len(text) <= 800, "entry must be 1 to 800 characters"
     assert len(text.split()) <= 120, "pitch must stay within 120 words"
